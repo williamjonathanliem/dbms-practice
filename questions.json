@@ -1,0 +1,1404 @@
+[
+  {
+    "question": "What is the main purpose of normalization?",
+    "options": [
+      "Increase redundancy",
+      "Reduce anomalies and redundancy",
+      "Increase table size",
+      "Improve hardware speed"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which normal form eliminates partial dependency?",
+    "options": [
+      "1NF",
+      "2NF",
+      "3NF",
+      "BCNF"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which normal form eliminates transitive dependency?",
+    "options": [
+      "1NF",
+      "2NF",
+      "3NF",
+      "4NF"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "A composite primary key is:",
+    "options": [
+      "Two foreign keys combined",
+      "Multiple attributes forming a unique identifier",
+      "A candidate key",
+      "An index"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which anomaly occurs when deleting a record causes unintended data loss?",
+    "options": [
+      "Update anomaly",
+      "Deletion anomaly",
+      "Insertion anomaly",
+      "Functional anomaly"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "What does the SQL DISTINCT keyword do?",
+    "options": [
+      "Sorts data",
+      "Removes duplicate rows",
+      "Groups data",
+      "Deletes duplicates permanently"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which clause is used with aggregate functions?",
+    "options": [
+      "ORDER BY",
+      "WHERE",
+      "GROUP BY",
+      "DISTINCT"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Which clause filters results after GROUP BY?",
+    "options": [
+      "WHERE",
+      "HAVING",
+      "ORDER BY",
+      "LIMIT"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which JOIN returns all records from the left table and matching records from the right table?",
+    "options": [
+      "INNER JOIN",
+      "RIGHT JOIN",
+      "LEFT JOIN",
+      "CROSS JOIN"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Which SQL command permanently removes a table?",
+    "options": [
+      "DELETE",
+      "REMOVE",
+      "DROP",
+      "TRUNCATE"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Which ACID property ensures transactions are completed fully or not at all?",
+    "options": [
+      "Consistency",
+      "Isolation",
+      "Durability",
+      "Atomicity"
+    ],
+    "answer": 3
+  },
+  {
+    "question": "Which ACID property ensures committed data is not lost after a crash?",
+    "options": [
+      "Consistency",
+      "Isolation",
+      "Durability",
+      "Atomicity"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "A foreign key must reference:",
+    "options": [
+      "Any column",
+      "A unique column",
+      "A primary key in another table",
+      "An index"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Which SQL statement modifies existing data?",
+    "options": [
+      "INSERT",
+      "UPDATE",
+      "ALTER",
+      "CREATE"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which command cancels a transaction?",
+    "options": [
+      "COMMIT",
+      "STOP",
+      "ROLLBACK",
+      "DELETE"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "A functional dependency A → B means:",
+    "options": [
+      "A depends on B",
+      "B determines A",
+      "A uniquely determines B",
+      "A and B are unrelated"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Which normal form removes multivalued dependency?",
+    "options": [
+      "3NF",
+      "4NF",
+      "2NF",
+      "BCNF"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "What is a weak entity?",
+    "options": [
+      "Entity without primary key",
+      "Entity dependent on a strong entity",
+      "Entity without attributes",
+      "Entity with composite key"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which constraint ensures a column cannot store NULL values?",
+    "options": [
+      "UNIQUE",
+      "CHECK",
+      "NOT NULL",
+      "DEFAULT"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Which SQL function counts rows?",
+    "options": [
+      "SUM()",
+      "COUNT()",
+      "AVG()",
+      "TOTAL()"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which SQL statement is used to create a new table?",
+    "options": [
+      "MAKE TABLE",
+      "CREATE TABLE",
+      "NEW TABLE",
+      "ADD TABLE"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which SQL clause is used to sort query results?",
+    "options": [
+      "GROUP BY",
+      "ORDER BY",
+      "SORT",
+      "HAVING"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "What does TRUNCATE do?",
+    "options": [
+      "Deletes specific rows with condition",
+      "Deletes all rows quickly without logging individual deletions",
+      "Deletes table structure",
+      "Deletes one column"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which join returns only matching records from both tables?",
+    "options": [
+      "INNER JOIN",
+      "LEFT JOIN",
+      "RIGHT JOIN",
+      "FULL JOIN"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "What is a super key?",
+    "options": [
+      "A key made of foreign keys only",
+      "Any set of attributes that uniquely identifies a record",
+      "A non-unique column",
+      "A composite foreign key"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "What is partial dependency?",
+    "options": [
+      "Non-key attribute depends on part of composite key",
+      "Primary key depends on foreign key",
+      "All attributes depend on full key",
+      "Two tables depend on each other"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "What is transitive dependency?",
+    "options": [
+      "Primary key depends on foreign key",
+      "Non-key attribute depends on another non-key attribute",
+      "All attributes depend on primary key",
+      "Two primary keys exist"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which normal form requires removal of partial dependency?",
+    "options": [
+      "1NF",
+      "2NF",
+      "3NF",
+      "4NF"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which normal form requires removal of transitive dependency?",
+    "options": [
+      "1NF",
+      "2NF",
+      "3NF",
+      "BCNF"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Which SQL aggregate function returns the average value?",
+    "options": [
+      "SUM()",
+      "COUNT()",
+      "AVG()",
+      "MEAN()"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Which SQL aggregate function returns the total sum?",
+    "options": [
+      "TOTAL()",
+      "SUM()",
+      "COUNT()",
+      "AVG()"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which SQL clause groups rows with similar values?",
+    "options": [
+      "WHERE",
+      "GROUP BY",
+      "ORDER BY",
+      "HAVING"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "What is cardinality in ER modeling?",
+    "options": [
+      "Number of attributes",
+      "Type of relationship between entities",
+      "Number of tables",
+      "Type of key"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "One-to-many relationship means:",
+    "options": [
+      "One record relates to many records",
+      "Many records relate to many records",
+      "One record relates to one record only",
+      "No relationship exists"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Many-to-many relationship is resolved by:",
+    "options": [
+      "Removing foreign keys",
+      "Creating a bridge table",
+      "Deleting one table",
+      "Adding index"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "What is entity integrity?",
+    "options": [
+      "Foreign key must be unique",
+      "Primary key cannot be NULL",
+      "Table must have two keys",
+      "Every column must be indexed"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "What does the WHERE clause do?",
+    "options": [
+      "Groups records",
+      "Filters rows before grouping",
+      "Sorts records",
+      "Deletes duplicates"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "What is a derived attribute?",
+    "options": [
+      "Attribute calculated from other attributes",
+      "Primary key attribute",
+      "Foreign key attribute",
+      "Indexed attribute"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "What is a multivalued attribute?",
+    "options": [
+      "Attribute storing multiple values for one entity",
+      "Primary key attribute",
+      "Unique attribute",
+      "Foreign key attribute"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Which isolation issue occurs when a transaction reads uncommitted data?",
+    "options": [
+      "Deadlock",
+      "Dirty read",
+      "Phantom read",
+      "Lost update"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which isolation issue occurs when repeated reads return different results?",
+    "options": [
+      "Dirty read",
+      "Deadlock",
+      "Non-repeatable read",
+      "Atomic failure"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Which isolation issue occurs when new rows appear in repeated queries?",
+    "options": [
+      "Phantom read",
+      "Dirty read",
+      "Lost update",
+      "Deadlock"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Which SQL statement changes table structure?",
+    "options": [
+      "ALTER TABLE",
+      "UPDATE TABLE",
+      "MODIFY TABLE",
+      "CHANGE TABLE"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "What is a schema?",
+    "options": [
+      "Database user",
+      "Logical structure of database objects",
+      "Foreign key",
+      "Index"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "What is redundancy?",
+    "options": [
+      "Duplicate data stored unnecessarily",
+      "Primary key usage",
+      "Foreign key constraint",
+      "Data encryption"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Which SQL keyword is used to remove duplicate values from query result?",
+    "options": [
+      "DISTINCT",
+      "UNIQUE",
+      "REMOVE",
+      "FILTER"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "What is logical data independence?",
+    "options": [
+      "Changing logical schema without affecting application",
+      "Changing hardware without affecting database",
+      "Deleting table safely",
+      "Removing primary key"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "What is physical data independence?",
+    "options": [
+      "Changing storage without affecting logical schema",
+      "Changing table without affecting storage",
+      "Removing foreign key",
+      "Deleting database"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Which SQL command is used to grant privileges?",
+    "options": [
+      "GRANT",
+      "PERMIT",
+      "ALLOW",
+      "ACCESS"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Which SQL command removes privileges?",
+    "options": [
+      "DELETE",
+      "REMOVE",
+      "REVOKE",
+      "DROP"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "What is a candidate key?",
+    "options": [
+      "A key that can uniquely identify records",
+      "A foreign key",
+      "A non-unique key",
+      "An index"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "What is a primary key?",
+    "options": [
+      "A key that uniquely identifies records in a table",
+      "A foreign key",
+      "A non-unique key",
+      "An index"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "What is the purpose of a primary key?",
+    "options": [
+      "To allow NULL values",
+      "To uniquely identify each record",
+      "To create duplicate entries",
+      "To link two databases"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which SQL statement adds a new record?",
+    "options": [
+      "INSERT",
+      "ADD",
+      "APPEND",
+      "UPDATE"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Which SQL clause limits the number of returned rows?",
+    "options": [
+      "TOP or LIMIT",
+      "GROUP BY",
+      "HAVING",
+      "ORDER BY"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Which constraint prevents duplicate values in a column?",
+    "options": [
+      "NOT NULL",
+      "CHECK",
+      "UNIQUE",
+      "DEFAULT"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Which constraint ensures valid value range?",
+    "options": [
+      "UNIQUE",
+      "CHECK",
+      "PRIMARY",
+      "INDEX"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which SQL command creates a database?",
+    "options": [
+      "NEW DATABASE",
+      "CREATE DATABASE",
+      "ADD DATABASE",
+      "MAKE DATABASE"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "What does UPDATE without WHERE cause?",
+    "options": [
+      "Updates one row",
+      "Updates all rows",
+      "Deletes rows",
+      "Causes syntax error"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which SQL command removes specific rows?",
+    "options": [
+      "DROP",
+      "TRUNCATE",
+      "DELETE",
+      "REMOVE"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Which key can contain NULL values?",
+    "options": [
+      "Primary key",
+      "Candidate key",
+      "Foreign key",
+      "Composite key"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "What is a candidate key?",
+    "options": [
+      "Any attribute",
+      "A possible primary key",
+      "A foreign key",
+      "A composite key"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which join returns Cartesian product?",
+    "options": [
+      "INNER JOIN",
+      "LEFT JOIN",
+      "CROSS JOIN",
+      "RIGHT JOIN"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Which join returns all records from both tables?",
+    "options": [
+      "FULL OUTER JOIN",
+      "INNER JOIN",
+      "LEFT JOIN",
+      "CROSS JOIN"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Which SQL function returns maximum value?",
+    "options": [
+      "MAX()",
+      "TOP()",
+      "HIGH()",
+      "UP()"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Which SQL function returns minimum value?",
+    "options": [
+      "LOW()",
+      "MIN()",
+      "SMALL()",
+      "BOTTOM()"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which level of isolation prevents dirty reads?",
+    "options": [
+      "Read Uncommitted",
+      "Read Committed",
+      "Repeatable Read",
+      "Serializable"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which level of isolation is the strictest?",
+    "options": [
+      "Read Uncommitted",
+      "Read Committed",
+      "Repeatable Read",
+      "Serializable"
+    ],
+    "answer": 3
+  },
+  {
+    "question": "Which command saves transaction permanently?",
+    "options": [
+      "SAVE",
+      "COMMIT",
+      "FINISH",
+      "CONFIRM"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which term describes two transactions waiting for each other?",
+    "options": [
+      "Deadlock",
+      "Dirty read",
+      "Redundancy",
+      "Locking"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Which component translates ER model into tables?",
+    "options": [
+      "Normalization",
+      "Mapping",
+      "Indexing",
+      "Encryption"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "What is 1NF requirement?",
+    "options": [
+      "No partial dependency",
+      "No transitive dependency",
+      "Atomic values only",
+      "No redundancy"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Which dependency violates 2NF?",
+    "options": [
+      "Full dependency",
+      "Partial dependency",
+      "Transitive dependency",
+      "Multivalued dependency"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which dependency violates 3NF?",
+    "options": [
+      "Partial dependency",
+      "Full dependency",
+      "Transitive dependency",
+      "Primary dependency"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "What is BCNF stricter than?",
+    "options": [
+      "1NF",
+      "2NF",
+      "3NF",
+      "4NF"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "What is a view?",
+    "options": [
+      "Physical table copy",
+      "Virtual table based on query",
+      "Index structure",
+      "Primary key"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "What is an index mainly used for?",
+    "options": [
+      "Reduce storage",
+      "Speed up retrieval",
+      "Remove redundancy",
+      "Enforce keys"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which SQL keyword combines query results?",
+    "options": [
+      "JOIN",
+      "UNION",
+      "MERGE",
+      "CONNECT"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "UNION removes duplicates by default?",
+    "options": [
+      "True",
+      "False",
+      "Depends on DBMS",
+      "Only in MySQL"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Which keyword keeps duplicates in UNION?",
+    "options": [
+      "UNION ALL",
+      "UNION DISTINCT",
+      "JOIN ALL",
+      "GROUP ALL"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "What does DEFAULT constraint do?",
+    "options": [
+      "Removes duplicates",
+      "Assigns automatic value if none provided",
+      "Deletes column",
+      "Indexes column"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "What is a stored procedure?",
+    "options": [
+      "Saved SQL block",
+      "Foreign key",
+      "Primary key",
+      "Index"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "What is a trigger?",
+    "options": [
+      "Automatic procedure executed on event",
+      "Primary key",
+      "Join type",
+      "Aggregate function"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "What is database concurrency?",
+    "options": [
+      "Multiple users accessing database simultaneously",
+      "One user only",
+      "Deleting tables",
+      "Creating indexes"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Which anomaly happens when updating one record requires updating multiple rows?",
+    "options": [
+      "Insertion anomaly",
+      "Update anomaly",
+      "Deletion anomaly",
+      "Dirty read"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which SQL clause comes after SELECT?",
+    "options": [
+      "GROUP BY",
+      "FROM",
+      "WHERE",
+      "ORDER BY"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which SQL clause executes before GROUP BY?",
+    "options": [
+      "HAVING",
+      "WHERE",
+      "ORDER BY",
+      "LIMIT"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which SQL keyword renames a column output?",
+    "options": [
+      "AS",
+      "RENAME",
+      "ALIAS",
+      "NAME"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Which SQL operator checks for pattern matching?",
+    "options": [
+      "=",
+      "LIKE",
+      "BETWEEN",
+      "IN"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which SQL operator checks range?",
+    "options": [
+      "LIKE",
+      "IN",
+      "BETWEEN",
+      "JOIN"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Which SQL operator checks multiple possible values?",
+    "options": [
+      "IN",
+      "BETWEEN",
+      "LIKE",
+      "COUNT"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Which normal form requires determinant to be candidate key?",
+    "options": [
+      "3NF",
+      "2NF",
+      "BCNF",
+      "4NF"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Which SQL statement retrieves all columns from a table named Student?",
+    "options": [
+      "SELECT ALL FROM Student;",
+      "SELECT * FROM Student;",
+      "GET * FROM Student;",
+      "SHOW Student;"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which command removes all rows but keeps table structure?",
+    "options": [
+      "DELETE",
+      "DROP",
+      "TRUNCATE",
+      "REMOVE"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "If a table has no primary key, what problem may occur?",
+    "options": [
+      "Duplicate records",
+      "Faster performance",
+      "Automatic normalization",
+      "Data encryption"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Which SQL keyword is used to change column data type?",
+    "options": [
+      "UPDATE COLUMN",
+      "ALTER TABLE",
+      "MODIFY DATA",
+      "CHANGE TYPE"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which key enforces referential integrity?",
+    "options": [
+      "Primary key",
+      "Foreign key",
+      "Candidate key",
+      "Super key"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "What is the result of INNER JOIN?",
+    "options": [
+      "All records from left table",
+      "All records from right table",
+      "Only matching records",
+      "Cartesian product"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Which ACID property ensures database remains valid after transaction?",
+    "options": [
+      "Atomicity",
+      "Consistency",
+      "Isolation",
+      "Durability"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which problem occurs when two transactions update same data?",
+    "options": [
+      "Lost update",
+      "Deadlock",
+      "Phantom read",
+      "Redundancy"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Which normal form removes repeating groups?",
+    "options": [
+      "1NF",
+      "2NF",
+      "3NF",
+      "BCNF"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "What is a functional dependency?",
+    "options": [
+      "Attribute depends on primary key",
+      "One attribute determines another",
+      "Table joins another table",
+      "Foreign key references two tables"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which SQL clause filters rows before grouping?",
+    "options": [
+      "HAVING",
+      "WHERE",
+      "ORDER BY",
+      "LIMIT"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which SQL clause filters rows after grouping?",
+    "options": [
+      "WHERE",
+      "GROUP BY",
+      "HAVING",
+      "ORDER BY"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Which join shows unmatched rows from right table?",
+    "options": [
+      "LEFT JOIN",
+      "RIGHT JOIN",
+      "INNER JOIN",
+      "CROSS JOIN"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which SQL function returns highest value?",
+    "options": [
+      "MAX()",
+      "TOP()",
+      "UP()",
+      "HIGH()"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Which SQL function returns lowest value?",
+    "options": [
+      "LOW()",
+      "MIN()",
+      "SMALL()",
+      "BOTTOM()"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which SQL keyword is used for alias?",
+    "options": [
+      "AS",
+      "RENAME",
+      "NAME",
+      "LABEL"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Which anomaly happens when insertion requires unnecessary data?",
+    "options": [
+      "Insertion anomaly",
+      "Update anomaly",
+      "Deletion anomaly",
+      "Isolation anomaly"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Which SQL operator searches pattern with wildcard?",
+    "options": [
+      "=",
+      "LIKE",
+      "IN",
+      "BETWEEN"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which isolation level allows dirty reads?",
+    "options": [
+      "Serializable",
+      "Read Uncommitted",
+      "Read Committed",
+      "Repeatable Read"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which SQL keyword combines results and removes duplicates?",
+    "options": [
+      "JOIN",
+      "UNION",
+      "MERGE",
+      "CONNECT"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "What is a composite attribute in ER model?",
+    "options": [
+      "Attribute made of smaller attributes",
+      "Primary key",
+      "Foreign key",
+      "Multivalued key"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Which constraint ensures data uniqueness?",
+    "options": [
+      "CHECK",
+      "UNIQUE",
+      "NOT NULL",
+      "DEFAULT"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which SQL statement updates multiple rows if no WHERE is given?",
+    "options": [
+      "INSERT",
+      "DELETE",
+      "UPDATE",
+      "DROP"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Which SQL clause defines table relationships?",
+    "options": [
+      "FOREIGN KEY",
+      "PRIMARY KEY",
+      "CHECK",
+      "DEFAULT"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Which type of relationship requires a junction table?",
+    "options": [
+      "One-to-one",
+      "One-to-many",
+      "Many-to-many",
+      "Weak-to-strong"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Which normal form eliminates multivalued dependency?",
+    "options": [
+      "3NF",
+      "4NF",
+      "2NF",
+      "1NF"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which dependency must BCNF remove?",
+    "options": [
+      "Partial dependency",
+      "Any non-candidate key determinant",
+      "Multivalued dependency",
+      "Composite key"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which SQL keyword sorts descending?",
+    "options": [
+      "DESC",
+      "DOWN",
+      "LOW",
+      "BOTTOM"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Which SQL clause selects distinct values?",
+    "options": [
+      "UNIQUE",
+      "DISTINCT",
+      "FILTER",
+      "GROUP"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which SQL statement removes database?",
+    "options": [
+      "DELETE DATABASE",
+      "DROP DATABASE",
+      "REMOVE DATABASE",
+      "CLEAR DATABASE"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which ACID property ensures isolation between transactions?",
+    "options": [
+      "Consistency",
+      "Isolation",
+      "Atomicity",
+      "Durability"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "What is a deadlock?",
+    "options": [
+      "Two transactions waiting for each other",
+      "Duplicate data",
+      "Missing primary key",
+      "Wrong normalization"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Which SQL clause specifies table source?",
+    "options": [
+      "FROM",
+      "WHERE",
+      "SELECT",
+      "GROUP"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Which key cannot contain NULL?",
+    "options": [
+      "Foreign key",
+      "Primary key",
+      "Composite key",
+      "Super key"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which SQL keyword checks NULL value?",
+    "options": [
+      "IS NULL",
+      "= NULL",
+      "NULL =",
+      "LIKE NULL"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Which SQL operator checks a range?",
+    "options": [
+      "BETWEEN",
+      "IN",
+      "LIKE",
+      "="
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Which command permanently saves changes?",
+    "options": [
+      "ROLLBACK",
+      "SAVE",
+      "COMMIT",
+      "CONFIRM"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Which SQL function counts non-null values?",
+    "options": [
+      "COUNT(column)",
+      "SUM()",
+      "TOTAL()",
+      "AVG()"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Which model represents database visually?",
+    "options": [
+      "ER model",
+      "ACID model",
+      "Join model",
+      "Constraint model"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Which type of attribute cannot exist without strong entity?",
+    "options": [
+      "Composite attribute",
+      "Weak entity",
+      "Derived attribute",
+      "Multivalued attribute"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which SQL clause removes specific rows?",
+    "options": [
+      "DELETE",
+      "DROP",
+      "TRUNCATE",
+      "REMOVE"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Which SQL keyword adds constraint during table creation?",
+    "options": [
+      "CONSTRAINT",
+      "RESTRICT",
+      "FORCE",
+      "ENFORCE"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Which problem does normalization solve?",
+    "options": [
+      "Redundancy",
+      "Hardware failure",
+      "Encryption issue",
+      "Network delay"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Which SQL statement renames table?",
+    "options": [
+      "RENAME TABLE",
+      "CHANGE TABLE",
+      "ALTER TABLE RENAME",
+      "MODIFY TABLE"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Which SQL keyword checks membership in list?",
+    "options": [
+      "IN",
+      "BETWEEN",
+      "LIKE",
+      "="
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Which SQL keyword checks condition inside aggregate?",
+    "options": [
+      "WHERE",
+      "HAVING",
+      "GROUP",
+      "LIMIT"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Which SQL clause groups similar records?",
+    "options": [
+      "GROUP BY",
+      "ORDER BY",
+      "HAVING",
+      "DISTINCT"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Which join returns all left records regardless of match?",
+    "options": [
+      "LEFT JOIN",
+      "RIGHT JOIN",
+      "INNER JOIN",
+      "CROSS JOIN"
+    ],
+    "answer": 0
+  }
+]
+
+
