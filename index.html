@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>DBMS Mock Exam</title>
+<title>DBMS Mock Exam (50)</title>
 
 <style>
 :root{
@@ -159,10 +159,32 @@ button:disabled{
 .q-meta .qnum{ font-size: 13px; color: var(--muted); }
 .q-meta .qnum b{ color: var(--text); }
 
+.typepill{
+  display:inline-flex;
+  gap: 6px;
+  align-items:center;
+  font-size: 12px;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(23,33,43,0.03);
+}
+
 .question{
   font-size: 18px;
   line-height: 1.35;
+  margin: 0 0 10px 0;
+}
+
+.stem{
   margin: 0 0 14px 0;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.45;
+  white-space: pre-wrap;
+  border-left: 3px solid rgba(79,135,255,0.30);
+  padding-left: 10px;
 }
 
 .options{ display:grid; gap: 10px; }
@@ -318,7 +340,13 @@ hr.sep{
   <div class="header">
     <div class="brand">
       <h1>DBMS Mock Exam</h1>
-      <p class="sub">Each attempt uses <strong>50 questions</strong>. Score is out of 50, and <strong>50 is 100%</strong>.</p>
+      <p class="sub">
+        Fixed mix per attempt, 50 questions total,
+        <b>37 MCQ</b> from questions.json,
+        <b>10 fill in the blanks</b> (radio),
+        <b>3 normalization</b> (radio).
+        Score is out of 50, 50 is 100%.
+      </p>
     </div>
   </div>
 
@@ -328,6 +356,7 @@ hr.sep{
         <div class="tagrow">
           <span class="tag"><strong id="qCounter">Question 1</strong> of <span id="qTotal">50</span></span>
           <span class="tag">Answered <strong id="answeredCount">0</strong>/50</span>
+          <span class="tag">Mix <strong>37</strong> MCQ, <strong>10</strong> blanks, <strong>3</strong> norm</span>
         </div>
         <div class="actions">
           <button id="btnStart" class="primary" onclick="startExam()">Start exam</button>
@@ -341,17 +370,18 @@ hr.sep{
         <div class="q-card">
           <div class="q-meta">
             <div class="qnum"><b id="qNumText">Ready</b></div>
-            <div class="small">Mode: 50-question attempt</div>
+            <div class="typepill" id="typePill">Type: Not started</div>
           </div>
 
-          <p class="question" id="qText">Click Start exam to begin. Your questions will be randomly selected from questions.json.</p>
+          <p class="question" id="qText">Click Start exam to begin.</p>
+          <div class="stem" id="qStem" style="display:none;"></div>
+
           <div class="options" id="opts"></div>
 
-          <!-- shows correct answer if user got it wrong (after submit) -->
           <div id="explain" class="explain" style="display:none;"></div>
 
           <div class="footer">
-            <div class="small">Tip: Use the navigation grid to jump to any question.</div>
+            <div class="small">After submit, correct answers highlight green, your wrong choice highlights red.</div>
             <div class="small" id="statusText">Status: Not started</div>
           </div>
 
@@ -371,6 +401,11 @@ hr.sep{
           <div class="item"><span class="swatch correct"></span> Correct (after submit)</div>
           <div class="item"><span class="swatch wrong"></span> Wrong (after submit)</div>
         </div>
+
+        <hr class="sep" style="margin:12px 0;" />
+        <div class="small">
+          Put this HTML and questions.json in the same folder. If fetch fails in your browser, open using a local server.
+        </div>
       </div>
     </div>
   </div>
@@ -378,6 +413,9 @@ hr.sep{
 
 <script>
 const EXAM_SIZE = 50;
+const MCQ_COUNT = 37;
+const FILL_COUNT = 10;
+const NORM_COUNT = 3;
 
 let bank = [];
 let exam = [];
@@ -396,25 +434,243 @@ function shuffle(arr){
   return arr;
 }
 
-function pickExamQuestions(){
+function safeText(s){
+  return (s || "").toString();
+}
+
+function normalizeKey(q){
+  const s = (q && q.question ? q.question : "").toLowerCase().trim();
+  return s.replace(/\s+/g, " ");
+}
+
+/* Fixed Fill in the blanks, still radio options */
+const fixedFill = [
+  {
+    type: "fill",
+    question: "SQL ______ clause is used to remove duplicate rows from the result.",
+    stem: "Pick the best word to complete the sentence.",
+    options: ["DISTINCT", "GROUP BY", "HAVING", "ORDER BY"],
+    answer: 0,
+    explain: "DISTINCT removes duplicates in the SELECT result set."
+  },
+  {
+    type: "fill",
+    question: "A ______ key is a set of one or more attributes that uniquely identifies a tuple in a relation.",
+    stem: "Pick the best word to complete the sentence.",
+    options: ["primary", "foreign", "partial", "composite"],
+    answer: 0,
+    explain: "Primary key uniquely identifies each row and cannot be NULL."
+  },
+  {
+    type: "fill",
+    question: "A ______ dependency occurs when a non key attribute depends on another non key attribute.",
+    stem: "This is the main issue removed by 3NF.",
+    options: ["transitive", "partial", "multivalued", "cyclic"],
+    answer: 0,
+    explain: "3NF removes transitive dependencies."
+  },
+  {
+    type: "fill",
+    question: "In ACID, the letter I stands for ______.",
+    stem: "Transactions should not interfere with each other.",
+    options: ["Isolation", "Integrity", "Indexing", "Iteration"],
+    answer: 0,
+    explain: "Isolation ensures concurrent transactions behave correctly."
+  },
+  {
+    type: "fill",
+    question: "The SQL command to permanently save changes in a transaction is ______.",
+    stem: "Pick the correct keyword.",
+    options: ["COMMIT", "ROLLBACK", "SAVEPOINT", "GRANT"],
+    answer: 0,
+    explain: "COMMIT makes the transaction changes permanent."
+  },
+  {
+    type: "fill",
+    question: "A ______ joins returns only rows where the join condition matches in both tables.",
+    stem: "Pick the join type.",
+    options: ["INNER", "LEFT", "RIGHT", "FULL OUTER"],
+    answer: 0,
+    explain: "INNER JOIN keeps only matching rows."
+  },
+  {
+    type: "fill",
+    question: "In relational algebra, selection is usually written with the operator ______.",
+    stem: "Common notation question.",
+    options: ["σ (sigma)", "π (pi)", "⋈ (join)", "ρ (rho)"],
+    answer: 0,
+    explain: "σ is selection, π is projection."
+  },
+  {
+    type: "fill",
+    question: "A ______ is a virtual table based on the result of a SELECT query.",
+    stem: "Pick the correct term.",
+    options: ["view", "trigger", "index", "cursor"],
+    answer: 0,
+    explain: "A view stores a query definition and behaves like a table."
+  },
+  {
+    type: "fill",
+    question: "A foreign key enforces ______ integrity between two relations.",
+    stem: "Pick the correct phrase.",
+    options: ["referential", "entity", "domain", "physical"],
+    answer: 0,
+    explain: "Foreign keys enforce referential integrity."
+  },
+  {
+    type: "fill",
+    question: "1NF requires that each attribute value is ______.",
+    stem: "Pick the correct requirement.",
+    options: ["atomic", "encrypted", "indexed", "distributed"],
+    answer: 0,
+    explain: "Atomic means indivisible, no repeating groups."
+  }
+];
+
+/* Fixed Normalization MCQ, radio options */
+const fixedNorm = [
+  {
+    type: "norm",
+    question: "Normalization (to 3NF): Orders with repeating items, which design is best?",
+    stem:
+`Given FDs:
+OrderID → OrderDate, CustomerID
+CustomerID → CustomerName, CustomerPhone
+ProductID → ProductName, UnitPrice
+(OrderID, ProductID) → Qty
+
+Pick the best 3NF set of tables.`,
+    options: [
+      "Orders(OrderID PK, OrderDate, CustomerID), Customers(CustomerID PK, CustomerName, CustomerPhone), Products(ProductID PK, ProductName, UnitPrice), OrderItems(OrderID PK/FK, ProductID PK/FK, Qty)",
+      "Orders(OrderID PK, OrderDate, CustomerName, CustomerPhone), OrderItems(OrderID, ProductName, UnitPrice, Qty)",
+      "Orders(OrderID PK, OrderDate, CustomerID, CustomerName, CustomerPhone), Products(ProductID PK, ProductName, UnitPrice), OrderItems(OrderID, ProductID, Qty)",
+      "OrderForm(OrderID PK, OrderDate, CustomerID, CustomerName, CustomerPhone, ProductID, ProductName, UnitPrice, Qty)"
+    ],
+    answer: 0,
+    explain: "3NF separates Customers and Products, OrderItems keeps only Qty with (OrderID, ProductID)."
+  },
+  {
+    type: "norm",
+    question: "Normalization (to 3NF): Enrollment, what is the correct decomposition?",
+    stem:
+`Enrollment(StudentID, StudentName, StudentEmail, CourseID, CourseName, LecturerID, LecturerName, Semester, Grade)
+PK: (StudentID, CourseID, Semester)
+
+FDs:
+StudentID → StudentName, StudentEmail
+CourseID → CourseName, LecturerID
+LecturerID → LecturerName
+(StudentID, CourseID, Semester) → Grade
+
+Pick the best 3NF set.`,
+    options: [
+      "Students(StudentID PK, StudentName, StudentEmail), Lecturers(LecturerID PK, LecturerName), Courses(CourseID PK, CourseName, LecturerID FK), Enrollments(StudentID PK/FK, CourseID PK/FK, Semester PK, Grade)",
+      "Students(StudentID PK, StudentName, StudentEmail, CourseID, CourseName), Enrollments(StudentID, CourseID, Semester, Grade)",
+      "Enrollment(StudentID PK, CourseID PK, Semester PK, StudentName, StudentEmail, CourseName, LecturerName, Grade)",
+      "Courses(CourseID PK, CourseName, LecturerName), Enrollments(StudentID PK, CourseID PK, Semester PK, Grade)"
+    ],
+    answer: 0,
+    explain: "LecturerName depends on LecturerID, so separate Lecturers, Courses references LecturerID."
+  },
+  {
+    type: "norm",
+    question: "Normalization (to 3NF): Invoice with Postcode determining City, State, what is best?",
+    stem:
+`Invoice(InvoiceNo PK, InvoiceDate, CustomerID, CustomerName, CustomerStreet, CustomerPostcode, CustomerCity, CustomerState, SalespersonID, SalespersonName, TotalAmount)
+
+FDs:
+InvoiceNo → InvoiceDate, CustomerID, SalespersonID, TotalAmount
+CustomerID → CustomerName, CustomerStreet, CustomerPostcode
+Postcode → City, State
+SalespersonID → SalespersonName
+
+Pick the best 3NF set.`,
+    options: [
+      "PostcodeLookup(Postcode PK, City, State), Customers(CustomerID PK, CustomerName, CustomerStreet, Postcode FK), Salespersons(SalespersonID PK, SalespersonName), Invoices(InvoiceNo PK, InvoiceDate, CustomerID FK, SalespersonID FK, TotalAmount)",
+      "Invoices(InvoiceNo PK, InvoiceDate, CustomerID, CustomerName, CustomerStreet, Postcode, City, State, SalespersonName, TotalAmount)",
+      "Customers(CustomerID PK, CustomerName, CustomerStreet, Postcode, City, State), Invoices(InvoiceNo PK, InvoiceDate, CustomerID FK, SalespersonID, SalespersonName, TotalAmount)",
+      "Invoices(InvoiceNo PK, InvoiceDate, CustomerID, SalespersonID, TotalAmount), CustomerDetails(CustomerID PK, CustomerName, CustomerStreet, Postcode, City, State, SalespersonName)"
+    ],
+    answer: 0,
+    explain: "City and State depend on Postcode, so move them into a PostcodeLookup table."
+  }
+];
+
+function tagType(t){
+  if (t === "fill") return "Fill in the blanks (radio)";
+  if (t === "norm") return "Normalization (radio)";
+  return "MCQ (radio)";
+}
+
+function shuffleOptionsKeepAnswer(q){
+  const opts = q.options.map((text, idx) => ({ text, idx }));
+  shuffle(opts);
+  const newOptions = opts.map(x => x.text);
+  const newAnswer = opts.findIndex(x => x.idx === q.answer);
+  return { ...q, options: newOptions, answer: newAnswer };
+}
+
+function pickUniqueFromBank(count){
   const copy = bank.slice();
   shuffle(copy);
-
   const picked = [];
-  while (picked.length < EXAM_SIZE){
-    for (let i = 0; i < copy.length && picked.length < EXAM_SIZE; i++){
-      picked.push(copy[i]);
-    }
-    if (picked.length < EXAM_SIZE) shuffle(copy);
+  const seen = new Set();
+
+  for (const q of copy){
+    const key = normalizeKey(q);
+    if (!key) continue;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    picked.push(q);
+    if (picked.length === count) break;
   }
 
-  return picked.map(q => {
-    const opts = q.options.map((text, idx) => ({ text, idx }));
-    shuffle(opts);
-    const newOptions = opts.map(x => x.text);
-    const newAnswer = opts.findIndex(x => x.idx === q.answer);
-    return { question: q.question, options: newOptions, answer: newAnswer };
-  });
+  return picked;
+}
+
+function buildExam(){
+  // 37 MCQ from questions.json
+  const mcqPicked = pickUniqueFromBank(MCQ_COUNT).map(q => ({
+    type: "mcq",
+    question: safeText(q.question),
+    stem: "",
+    options: Array.isArray(q.options) ? q.options.map(safeText) : [],
+    answer: Number.isInteger(q.answer) ? q.answer : 0,
+    explain: q.explain ? safeText(q.explain) : ""
+  }));
+
+  // If bank has less than 37 unique, fallback repeats are avoided but you will get fewer,
+  // still fill exam to 50 by reusing from bank shuffled, but try keep it minimal
+  if (mcqPicked.length < MCQ_COUNT){
+    const need = MCQ_COUNT - mcqPicked.length;
+    const fallback = bank.slice();
+    shuffle(fallback);
+    for (const q of fallback){
+      if (mcqPicked.length >= MCQ_COUNT) break;
+      mcqPicked.push({
+        type: "mcq",
+        question: safeText(q.question),
+        stem: "",
+        options: Array.isArray(q.options) ? q.options.map(safeText) : [],
+        answer: Number.isInteger(q.answer) ? q.answer : 0,
+        explain: q.explain ? safeText(q.explain) : ""
+      });
+    }
+  }
+
+  // Combine with fixed sets
+  const fixed = [...fixedFill, ...fixedNorm];
+
+  // Shuffle options for every question, including fixed ones, keep answer aligned
+  const all = [...mcqPicked, ...fixed].map(shuffleOptionsKeepAnswer);
+
+  // Final should be exactly 50
+  const trimmed = all.slice(0, EXAM_SIZE);
+
+  // Shuffle question order but keep 50 count
+  shuffle(trimmed);
+
+  return trimmed;
 }
 
 function computeScore(){
@@ -477,35 +733,48 @@ function renderExplain(){
 
   const chosen = answers[index];
   const correctIdx = exam[index].answer;
+  const explain = exam[index].explain ? exam[index].explain : "";
 
   if (chosen === null){
     box.style.display = "block";
-    box.innerHTML = `<b>Unanswered.</b> Correct answer: <b>${exam[index].options[correctIdx]}</b>`;
+    box.innerHTML = `<b>Unanswered.</b> Correct answer: <b>${exam[index].options[correctIdx]}</b>` + (explain ? `<br>${explain}` : "");
     return;
   }
 
   if (chosen === correctIdx){
-    box.style.display = "none";
-    box.textContent = "";
+    box.style.display = explain ? "block" : "none";
+    box.innerHTML = explain ? `<b>Correct.</b> ${explain}` : "";
     return;
   }
 
   box.style.display = "block";
   box.innerHTML =
     `Your answer: <b>${exam[index].options[chosen]}</b><br>` +
-    `Correct answer: <b>${exam[index].options[correctIdx]}</b>`;
+    `Correct answer: <b>${exam[index].options[correctIdx]}</b>` +
+    (explain ? `<br>${explain}` : "");
 }
 
 function renderQuestion(){
-  $("qText").innerText = exam[index].question;
+  const q = exam[index];
+
+  $("typePill").textContent = `Type: ${tagType(q.type)}`;
+  $("qText").innerText = q.question;
+
+  if (q.stem && q.stem.trim().length > 0){
+    $("qStem").style.display = "block";
+    $("qStem").textContent = q.stem;
+  } else {
+    $("qStem").style.display = "none";
+    $("qStem").textContent = "";
+  }
 
   const opts = $("opts");
   opts.innerHTML = "";
 
   const chosen = answers[index];
-  const correctIdx = exam[index].answer;
+  const correctIdx = q.answer;
 
-  exam[index].options.forEach((optText, i) => {
+  q.options.forEach((optText, i) => {
     const wrapper = document.createElement("label");
     wrapper.className = "option";
 
@@ -524,15 +793,12 @@ function renderQuestion(){
     input.checked = chosen === i;
     wrapper.classList.toggle("selected", chosen === i);
 
-    // After submit: show correct and wrong coloring
     if (submitted){
-      // disable input
       input.disabled = true;
 
       if (i === correctIdx) wrapper.classList.add("correct");
       if (chosen !== null && i === chosen && chosen !== correctIdx) wrapper.classList.add("wrong");
 
-      // no hover cursor feel
       wrapper.style.cursor = "default";
     } else {
       wrapper.addEventListener("click", () => {
@@ -576,7 +842,7 @@ function startExam(){
   $("explain").style.display = "none";
   $("explain").textContent = "";
 
-  exam = pickExamQuestions();
+  exam = buildExam();
   render();
 }
 
@@ -612,16 +878,16 @@ function submitExam(){
     <div class="tag" style="display:inline-flex;">Percentage <strong style="margin-left:6px;">${percent}%</strong></div>
     <hr class="sep">
     <p>Answered: <b>${answered}</b>, Unanswered: <b>${unanswered}</b></p>
-    <p class="small">After submitting, open any question to see the correct answer highlighted.</p>
+    <p class="small">After submitting, open any question to see the correct answer and explanation.</p>
     <hr class="sep">
-    <button class="primary" onclick="newAttempt()">New attempt (random 50)</button>
+    <button class="primary" onclick="newAttempt()">New attempt (same mix)</button>
   `;
 
   $("btnStart").disabled = false;
   updateButtons();
   renderNav();
   updateCounters();
-  renderQuestion(); // refresh highlight + show correct answer box if wrong
+  renderQuestion();
 }
 
 function newAttempt(){
@@ -636,12 +902,13 @@ fetch("questions.json")
   })
   .then(data => {
     bank = Array.isArray(data) ? data : [];
-    $("qText").textContent = "Click Start exam to begin. Questions will be randomly selected from questions.json.";
+    $("qText").textContent =
+      `Ready. Loaded question bank: ${bank.length}. Click Start exam to begin.`;
     renderNav();
   })
   .catch(() => {
     $("qText").textContent =
-      "Could not load questions.json. Make sure exam.html and questions.json are in the same folder and open with a local server.";
+      "Could not load questions.json. Put this exam HTML and questions.json in the same folder, then open with a local server.";
   });
 </script>
 </body>

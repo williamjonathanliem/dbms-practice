@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Normalization Practice (1NF, 2NF, 3NF)</title>
+<style>
+:root{
+  --bg1:#f6f7fb;
+  --bg2:#eef2f8;
+  --panel:#ffffff;
+  --card:#fbfcff;
+  --text:#17212b;
+  --muted:#627487;
+  --accent:#4f87ff;
+  --accentSoft: rgba(79,135,255,0.12);
+  --ok:#2fb36d;
+  --okSoft: rgba(47,179,109,0.12);
+  --bad:#e45757;
+  --badSoft: rgba(228,87,87,0.12);
+  --border: rgba(23,33,43,0.12);
+  --shadow: 0 10px 30px rgba(18,25,33,0.10);
+  --shadow2: 0 8px 20px rgba(18,25,33,0.08);
+  --radius: 16px;
+}
+
+*{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background:
+    radial-gradient(900px 520px at 15% 10%, rgba(79,135,255,0.10), transparent 55%),
+    radial-gradient(900px 520px at 85% 15%, rgba(47,179,109,0.08), transparent 55%),
+    linear-gradient(180deg, var(--bg1), var(--bg2));
+  color: var(--text);
+  padding: 22px 14px;
+}
+
+.container{ max-width: 1100px; margin: 0 auto; }
+.header{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.brand{ display:flex; flex-direction:column; gap:6px; }
+.brand h1{ margin:0; font-size: 18px; }
+.brand p{ margin:0; color: var(--muted); font-size: 13px; line-height: 1.4; }
+
+.grid{
+  display:grid;
+  grid-template-columns: 1fr 340px;
+  gap: 12px;
+}
+
+.panel{
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.topbar{
+  padding: 12px 14px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: 10px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(255,255,255,0.75);
+  backdrop-filter: blur(6px);
+}
+
+.controls{
+  display:flex;
+  flex-wrap:wrap;
+  gap: 8px;
+  align-items:center;
+}
+select, button{
+  border: 1px solid var(--border);
+  background: rgba(23,33,43,0.03);
+  color: var(--text);
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-weight: 650;
+  font-size: 13px;
+}
+select{ font-weight: 600; }
+button{
+  cursor:pointer;
+  transition: transform 80ms ease, background 150ms ease, border-color 150ms ease;
+  user-select:none;
+}
+button:hover{ background: rgba(23,33,43,0.06); border-color: rgba(23,33,43,0.18); }
+button:active{ transform: translateY(1px); }
+button.primary{
+  background: linear-gradient(180deg, rgba(79,135,255,0.95), rgba(79,135,255,0.82));
+  color: white;
+  border-color: rgba(79,135,255,0.38);
+  box-shadow: 0 10px 20px rgba(79,135,255,0.18);
+}
+button.good{
+  background: rgba(47,179,109,0.12);
+  border-color: rgba(47,179,109,0.28);
+  color: #145b38;
+}
+button.warn{
+  background: rgba(228,87,87,0.10);
+  border-color: rgba(228,87,87,0.25);
+  color: #7a1c1c;
+}
+button:disabled{ opacity: 0.55; cursor:not-allowed; }
+
+.content{ padding: 14px; }
+
+.card{
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: var(--shadow2);
+}
+
+h2{ margin: 0 0 10px 0; font-size: 16px; }
+h3{ margin: 12px 0 8px 0; font-size: 14px; }
+.small{ font-size: 12px; color: var(--muted); line-height: 1.45; }
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(23,33,43,0.03);
+  font-size: 12px;
+  color: var(--muted);
+}
+.badge strong{ color: var(--text); }
+
+pre{
+  background: rgba(23,33,43,0.03);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  overflow:auto;
+  margin: 8px 0 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+textarea{
+  width: 100%;
+  min-height: 120px;
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 12px;
+  line-height: 1.45;
+  resize: vertical;
+  outline: none;
+}
+
+.kbd{
+  display:inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.7);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.hr{
+  border:none;
+  border-top: 1px solid var(--border);
+  margin: 12px 0;
+}
+
+.feedback{
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  padding: 10px 12px;
+  background: rgba(23,33,43,0.02);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.feedback.ok{
+  background: var(--okSoft);
+  border-color: rgba(47,179,109,0.28);
+}
+.feedback.bad{
+  background: var(--badSoft);
+  border-color: rgba(228,87,87,0.28);
+}
+
+.checklist{
+  display:grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+.item{
+  display:flex;
+  align-items:flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(23,33,43,0.02);
+}
+.dot{
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  margin-top: 3px;
+  border: 1px solid var(--border);
+  background: rgba(23,33,43,0.06);
+}
+.item.ok .dot{ background: var(--ok); border-color: rgba(47,179,109,0.35); }
+.item.bad .dot{ background: var(--bad); border-color: rgba(228,87,87,0.35); }
+.item .txt{ flex:1; font-size: 13px; color: var(--text); }
+.item .txt span{ color: var(--muted); font-size: 12px; display:block; margin-top: 2px; }
+
+@media (max-width: 980px){
+  .grid{ grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="brand">
+      <h1>Normalization Practice (Up to 3NF)</h1>
+      <p>Pick a scenario, write your 1NF, 2NF, 3NF tables, then click <b>Check</b>. This checker focuses on the <b>concept rules</b>, not strict table naming.</p>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <div class="topbar">
+        <div class="controls">
+          <select id="scenarioSelect"></select>
+          <button class="primary" id="btnLoad">Load</button>
+          <button class="good" id="btnCheck">Check</button>
+          <button id="btnReveal">Reveal expected</button>
+          <button class="warn" id="btnReset">Reset</button>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="card">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
+            <div class="badge">Scenario <strong id="scNum">1</strong> of <strong id="scTotal">5</strong></div>
+            <div class="small">Tip: Use this format per table line, eg: <span class="kbd">Orders(OrderID PK, OrderDate, CustomerID FK)</span></div>
+          </div>
+
+          <h2 id="title">Practice</h2>
+          <div class="small" id="desc"></div>
+
+          <div class="hr"></div>
+
+          <h3>Given (UNF or 1NF)</h3>
+          <pre id="given"></pre>
+
+          <h3>Functional Dependencies (FD)</h3>
+          <pre id="fds"></pre>
+
+          <div class="hr"></div>
+
+          <h3>Your 1NF</h3>
+          <textarea id="ans1" placeholder="Write your 1NF tables here..."></textarea>
+
+          <h3>Your 2NF</h3>
+          <textarea id="ans2" placeholder="Write your 2NF tables here..."></textarea>
+
+          <h3>Your 3NF</h3>
+          <textarea id="ans3" placeholder="Write your 3NF tables here..."></textarea>
+
+          <div class="hr"></div>
+
+          <div id="feedbackBox" class="feedback" style="display:none;"></div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="content">
+        <div class="card">
+          <h2>What the checker looks for</h2>
+          <div class="small">
+            It checks for the main patterns your lecturer usually wants:
+            repeating group removal (1NF), partial dependency removal (2NF), transitive dependency removal (3NF).
+            It does this by scanning for required table keywords and key concepts.
+          </div>
+
+          <div class="checklist" id="checklist"></div>
+
+          <div class="hr"></div>
+
+          <h2>Expected (toggle)</h2>
+          <div class="small">Use this only after you try.</div>
+          <pre id="expected" style="display:none; margin-top:10px;"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const scenarios = [
+  {
+    id: 1,
+    title: "Practice 1, Orders with repeating Items (UNF)",
+    desc: "Goal: Reach 3NF by separating Orders, OrderItems, Customers, Products. Remove repeating group Items first.",
+    given:
+`OrderForm(
+  OrderID,
+  OrderDate,
+  CustomerID,
+  CustomerName,
+  CustomerPhone,
+  CustomerAddress,
+  Items[{ProductID, ProductName, UnitPrice, Qty}...]
+)`,
+    fds:
+`OrderID → OrderDate, CustomerID
+CustomerID → CustomerName, CustomerPhone, CustomerAddress
+ProductID → ProductName, UnitPrice
+(OrderID, ProductID) → Qty`,
+    expected:
+`1NF / 2NF / 3NF (typical):
+Customers(CustomerID PK, CustomerName, CustomerPhone, CustomerAddress)
+Orders(OrderID PK, OrderDate, CustomerID FK)
+Products(ProductID PK, ProductName, UnitPrice)
+OrderItems(OrderID PK/FK, ProductID PK/FK, Qty)`,
+    checks: {
+      nf1: [
+        { must: ["OrderItems", "Orders"], msg: "1NF should remove repeating Items into an OrderItems style table." }
+      ],
+      nf2: [
+        { must: ["Customers", "Products"], msg: "2NF should separate attributes that depend only on CustomerID or ProductID." }
+      ],
+      nf3: [
+        { must: ["Customers", "Products", "Orders", "OrderItems"], msg: "3NF final should have Customers, Products, Orders, OrderItems separated." }
+      ]
+    }
+  },
+  {
+    id: 2,
+    title: "Practice 2, Enrollment (composite PK, partial dependency)",
+    desc: "PK = (StudentID, CourseID, Semester). Remove partial dependencies in 2NF, then transitive in 3NF.",
+    given:
+`Enrollment(
+  StudentID,
+  StudentName,
+  StudentEmail,
+  CourseID,
+  CourseName,
+  LecturerID,
+  LecturerName,
+  Semester,
+  Grade
+)
+PK: (StudentID, CourseID, Semester)`,
+    fds:
+`StudentID → StudentName, StudentEmail
+CourseID → CourseName, LecturerID
+LecturerID → LecturerName
+(StudentID, CourseID, Semester) → Grade`,
+    expected:
+`2NF / 3NF (typical):
+Students(StudentID PK, StudentName, StudentEmail)
+Lecturers(LecturerID PK, LecturerName)
+Courses(CourseID PK, CourseName, LecturerID FK)
+Enrollments(StudentID PK/FK, CourseID PK/FK, Semester PK, Grade)`,
+    checks: {
+      nf1: [
+        { must: ["Enrollment"], msg: "Already 1NF. Your 1NF can be the same but should state the composite PK clearly." }
+      ],
+      nf2: [
+        { must: ["Students", "Courses", "Enroll"], msg: "2NF should create Students and Courses, and keep Enrollments for Grade." }
+      ],
+      nf3: [
+        { must: ["Lecturer", "Courses", "Students", "Enroll"], msg: "3NF should separate LecturerName into a Lecturers table (transitive dependency)." }
+      ]
+    }
+  },
+  {
+    id: 3,
+    title: "Practice 3, Staff, Department, Project (transitive + composite PK)",
+    desc: "PK = (StaffID, ProjectID). Remove partial dependencies, then transitive ones like DepartmentName, DepartmentOffice.",
+    given:
+`StaffAssignment(
+  StaffID,
+  StaffName,
+  DepartmentID,
+  DepartmentName,
+  DepartmentOffice,
+  ProjectID,
+  ProjectName,
+  HoursPerWeek
+)
+PK: (StaffID, ProjectID)`,
+    fds:
+`StaffID → StaffName, DepartmentID
+DepartmentID → DepartmentName, DepartmentOffice
+ProjectID → ProjectName
+(StaffID, ProjectID) → HoursPerWeek`,
+    expected:
+`3NF (typical):
+Departments(DepartmentID PK, DepartmentName, DepartmentOffice)
+Staff(StaffID PK, StaffName, DepartmentID FK)
+Projects(ProjectID PK, ProjectName)
+Assignments(StaffID PK/FK, ProjectID PK/FK, HoursPerWeek)`,
+    checks: {
+      nf1: [
+        { must: ["StaffAssignment"], msg: "Already 1NF. Your 1NF can match given with PK noted." }
+      ],
+      nf2: [
+        { must: ["Staff", "Projects", "Assignments"], msg: "2NF should split Staff and Projects from Assignment." }
+      ],
+      nf3: [
+        { must: ["Departments", "Staff", "Projects", "Assignments"], msg: "3NF should have a Departments table (remove transitive dependency via DepartmentID)." }
+      ]
+    }
+  },
+  {
+    id: 4,
+    title: "Practice 4, Invoice with Postcode determining City, State (3NF)",
+    desc: "Postcode → City, State creates transitive dependency. Normalize using a PostcodeLookup table.",
+    given:
+`Invoice(
+  InvoiceNo,
+  InvoiceDate,
+  CustomerID,
+  CustomerName,
+  CustomerStreet,
+  CustomerPostcode,
+  CustomerCity,
+  CustomerState,
+  SalespersonID,
+  SalespersonName,
+  TotalAmount
+)
+PK: InvoiceNo`,
+    fds:
+`InvoiceNo → InvoiceDate, CustomerID, SalespersonID, TotalAmount
+CustomerID → CustomerName, CustomerStreet, CustomerPostcode
+Postcode → City, State
+SalespersonID → SalespersonName`,
+    expected:
+`3NF (typical):
+PostcodeLookup(Postcode PK, City, State)
+Customers(CustomerID PK, CustomerName, CustomerStreet, Postcode FK)
+Salespersons(SalespersonID PK, SalespersonName)
+Invoices(InvoiceNo PK, InvoiceDate, CustomerID FK, SalespersonID FK, TotalAmount)`,
+    checks: {
+      nf1: [
+        { must: ["Invoice"], msg: "Already 1NF. Values are atomic." }
+      ],
+      nf2: [
+        { must: ["Customers", "Salesperson"], msg: "2NF should separate Customers and Salespersons (dependencies on CustomerID and SalespersonID)." }
+      ],
+      nf3: [
+        { must: ["Postcode", "City", "State"], msg: "3NF should add a PostcodeLookup table because Postcode determines City and State." }
+      ]
+    }
+  },
+  {
+    id: 5,
+    title: "Practice 5, Clinic Appointment (transitive dependencies)",
+    desc: "DoctorID determines specialty and fee, RoomID determines room type. Split those to reach 3NF.",
+    given:
+`Appointment(
+  ApptID,
+  ApptDate,
+  ApptTime,
+  PatientID,
+  PatientName,
+  PatientPhone,
+  DoctorID,
+  DoctorName,
+  DoctorSpecialty,
+  RoomID,
+  RoomType,
+  ConsultationFee
+)
+PK: ApptID`,
+    fds:
+`ApptID → ApptDate, ApptTime, PatientID, DoctorID, RoomID
+PatientID → PatientName, PatientPhone
+DoctorID → DoctorName, DoctorSpecialty, ConsultationFee
+RoomID → RoomType`,
+    expected:
+`3NF (typical):
+Patients(PatientID PK, PatientName, PatientPhone)
+Doctors(DoctorID PK, DoctorName, DoctorSpecialty, ConsultationFee)
+Rooms(RoomID PK, RoomType)
+Appointments(ApptID PK, ApptDate, ApptTime, PatientID FK, DoctorID FK, RoomID FK)`,
+    checks: {
+      nf1: [
+        { must: ["Appointment"], msg: "Already 1NF. Values are atomic." }
+      ],
+      nf2: [
+        { must: ["Patients"], msg: "2NF should separate Patient details into Patients table (dependency on PatientID)." }
+      ],
+      nf3: [
+        { must: ["Doctors", "Rooms", "Appointments"], msg: "3NF should separate Doctors and Rooms because those attributes depend on DoctorID and RoomID (transitive)." }
+      ]
+    }
+  }
+];
+
+let current = 0;
+
+function $(id){ return document.getElementById(id); }
+
+function buildSelect(){
+  const sel = $("scenarioSelect");
+  sel.innerHTML = "";
+  scenarios.forEach((s, idx) => {
+    const opt = document.createElement("option");
+    opt.value = idx;
+    opt.textContent = `${s.id}. ${s.title}`;
+    sel.appendChild(opt);
+  });
+  $("scTotal").textContent = scenarios.length;
+}
+
+function loadScenario(idx){
+  current = idx;
+  const s = scenarios[current];
+  $("scNum").textContent = s.id;
+  $("title").textContent = s.title;
+  $("desc").textContent = s.desc;
+  $("given").textContent = s.given;
+  $("fds").textContent = s.fds;
+
+  $("expected").textContent = s.expected;
+  $("expected").style.display = "none";
+  $("btnReveal").textContent = "Reveal expected";
+
+  $("ans1").value = "";
+  $("ans2").value = "";
+  $("ans3").value = "";
+
+  $("feedbackBox").style.display = "none";
+  $("feedbackBox").textContent = "";
+  renderChecklist(null);
+}
+
+function normalizeText(t){
+  return (t || "")
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .replace(/[^\w\s(),/]/g, ""); // keep () , /
+}
+
+function containsAll(hay, arr){
+  return arr.every(w => hay.includes(w.toLowerCase()));
+}
+
+function makeFeedback(ok, html){
+  const box = $("feedbackBox");
+  box.style.display = "block";
+  box.className = "feedback " + (ok ? "ok" : "bad");
+  box.innerHTML = html;
+}
+
+function renderChecklist(results){
+  const s = scenarios[current];
+  const wrap = $("checklist");
+  wrap.innerHTML = "";
+
+  const sections = [
+    { key: "nf1", label: "1NF checks (repeating groups removed, atomic values)" },
+    { key: "nf2", label: "2NF checks (partial dependency removed if composite PK exists)" },
+    { key: "nf3", label: "3NF checks (transitive dependency removed)" }
+  ];
+
+  sections.forEach(sec => {
+    const header = document.createElement("div");
+    header.className = "small";
+    header.style.marginTop = "8px";
+    header.style.fontWeight = "700";
+    header.textContent = sec.label;
+    wrap.appendChild(header);
+
+    s.checks[sec.key].forEach((c, i) => {
+      const row = document.createElement("div");
+      row.className = "item";
+      const dot = document.createElement("div");
+      dot.className = "dot";
+      const txt = document.createElement("div");
+      txt.className = "txt";
+
+      let ok = null;
+      if (results && results[sec.key] && typeof results[sec.key][i] === "boolean") ok = results[sec.key][i];
+
+      if (ok === true) row.classList.add("ok");
+      if (ok === false) row.classList.add("bad");
+
+      txt.innerHTML = `${c.msg}<span>Must include keywords: <b>${c.must.join(", ")}</b></span>`;
+
+      row.appendChild(dot);
+      row.appendChild(txt);
+      wrap.appendChild(row);
+    });
+  });
+}
+
+function check(){
+  const s = scenarios[current];
+
+  const t1 = normalizeText($("ans1").value);
+  const t2 = normalizeText($("ans2").value);
+  const t3 = normalizeText($("ans3").value);
+
+  const res = { nf1: [], nf2: [], nf3: [] };
+
+  s.checks.nf1.forEach(c => res.nf1.push(containsAll(t1, c.must.map(x => x.toLowerCase()))));
+  s.checks.nf2.forEach(c => res.nf2.push(containsAll(t2, c.must.map(x => x.toLowerCase()))));
+  s.checks.nf3.forEach(c => res.nf3.push(containsAll(t3, c.must.map(x => x.toLowerCase()))));
+
+  renderChecklist(res);
+
+  const total = res.nf1.length + res.nf2.length + res.nf3.length;
+  const got =
+    res.nf1.filter(Boolean).length +
+    res.nf2.filter(Boolean).length +
+    res.nf3.filter(Boolean).length;
+
+  const missing1 = res.nf1.some(v => !v);
+  const missing2 = res.nf2.some(v => !v);
+  const missing3 = res.nf3.some(v => !v);
+
+  if (got === total){
+    makeFeedback(true,
+      `<b>Nice.</b> Your structure matches the expected normalization patterns for this scenario.<br><span class="small">If you want stricter checking, include PK and FK markers like (StudentID PK, CourseID FK).</span>`
+    );
+  } else {
+    const tips = [];
+    if (missing1) tips.push("Review 1NF, remove repeating groups, make fields atomic.");
+    if (missing2) tips.push("Review 2NF, split attributes that depend only on part of a composite key.");
+    if (missing3) tips.push("Review 3NF, split non key attributes that depend on other non key attributes.");
+
+    makeFeedback(false,
+      `<b>Almost.</b> You passed <b>${got}</b> of <b>${total}</b> checks.<br>` +
+      `<span class="small">${tips.join(" ")}</span>`
+    );
+  }
+}
+
+function toggleExpected(){
+  const el = $("expected");
+  const isHidden = el.style.display === "none";
+  el.style.display = isHidden ? "block" : "none";
+  $("btnReveal").textContent = isHidden ? "Hide expected" : "Reveal expected";
+}
+
+function resetAll(){
+  loadScenario(current);
+}
+
+buildSelect();
+loadScenario(0);
+
+$("btnLoad").addEventListener("click", () => loadScenario(parseInt($("scenarioSelect").value, 10)));
+$("scenarioSelect").addEventListener("change", () => loadScenario(parseInt($("scenarioSelect").value, 10)));
+$("btnCheck").addEventListener("click", check);
+$("btnReveal").addEventListener("click", toggleExpected);
+$("btnReset").addEventListener("click", resetAll);
+
+// keyboard shortcuts
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey && e.key.toLowerCase() === "enter"){
+    e.preventDefault();
+    check();
+  }
+});
+</script>
+</body>
+</html>
